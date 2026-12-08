@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عروسی مجتبی و مروی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+/* Layout: one centered column — a sealed "envelope" gate, then the card itself with a map drawer below */
+:root{
+  --wine:#7a0f1c; --wine-deep:#4a0811; --gold:#c89a4a; --gold-soft:#e8cf9a;
+  --cream:#f6ebdd; --ink:#2b1712; --muted:#7c5f52; --err:#b3261e;
+  --font:"Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); direction:rtl;
+  background:var(--wine-deep);
+  background-image:radial-gradient(120% 80% at 50% 0%, #8e1424 0%, var(--wine-deep) 70%);
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:24px 40px;
+}
+.wrap{max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:20px; align-items:stretch}
+
+/* ---------- Gate ---------- */
+.gate{
+  background:var(--cream); border-radius:18px; padding:36px 24px 30px;
+  border:1px solid var(--gold); box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--gold-soft);
+  text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center;
+  margin-top:6vh;
+}
+.ring{width:64px;height:64px}
+.gate h1{margin:0; font-size:1.55rem; font-weight:800; color:var(--wine); text-wrap:balance}
+.gate p{margin:0; color:var(--muted); font-size:1rem; line-height:1.9}
+form{display:flex; flex-direction:column; gap:12px; width:100%; max-width:320px; margin-top:6px}
+label{font-size:.9rem; color:var(--muted)}
+input{
+  font-family:var(--font); font-size:1.5rem; letter-spacing:.35em; text-align:center; direction:ltr;
+  padding:12px; border-radius:12px; border:1.5px solid var(--gold); background:#fffaf3; color:var(--ink); width:100%;
+}
+input:focus{outline:3px solid var(--gold-soft); outline-offset:2px}
+button,.btn{
+  font-family:var(--font); font-size:1.05rem; font-weight:600; cursor:pointer;
+  padding:13px 18px; border-radius:12px; border:0; color:#fff; background:var(--wine);
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+}
+button:hover,.btn:hover{background:#930f22}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.err{color:var(--err); font-size:.95rem; min-height:1.5em}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- Card ---------- */
+.card{position:relative; container-type:inline-size; border-radius:10px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card img{display:block; width:100%; height:auto}
+.fill{
+  position:absolute; transform:translate(-50%,-50%); white-space:nowrap;
+  font-family:var(--font); font-weight:800; color:#2a1511; font-size:3.4cqw; line-height:1;
+}
+.fill.date{left:70.6%; top:73.15%}
+.fill.time{left:36.2%; top:73.15%}
+.fill.fam{left:58.9%; top:89.4%; white-space:nowrap; text-align:center; font-family:"Noto Naskh Arabic", var(--font); font-weight:700; font-size:3.1cqw; line-height:1.5}
+
+.actions{display:flex; flex-direction:column; gap:12px}
+.map-btn{background:linear-gradient(180deg,#d6ad62,#b8893a); color:#2a1511; font-size:1.1rem; padding:15px}
+.map-btn:hover{background:linear-gradient(180deg,#e0b96d,#c29343)}
+.map{
+  background:var(--cream); border-radius:14px; padding:18px; border:1px solid var(--gold);
+  display:flex; flex-direction:column; gap:12px;
+}
+.map h2{margin:0; font-size:1.15rem; color:var(--wine)}
+.map p{margin:0; color:var(--muted); line-height:1.8}
+.links{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px}
+.links .btn{font-size:.98rem; padding:12px}
+.soon{
+  background:var(--cream); border-radius:18px; padding:32px 22px; text-align:center; border:1px solid var(--gold);
+  display:flex; flex-direction:column; gap:10px; margin-top:6vh;
+}
+.soon h2{margin:0; color:var(--wine); font-size:1.4rem}
+.soon p{margin:0; color:var(--muted); line-height:1.9}
+.back{background:transparent; color:var(--gold-soft); font-size:.95rem; padding:8px; align-self:center}
+.back:hover{background:transparent; text-decoration:underline}
+.fade{animation:fade .6s ease both}
+@keyframes fade{from{opacity:.2; transform:translateY(8px)}to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){.fade,.shake{animation:none}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+  <!-- Gate -->
+  <section class="gate" id="gate">
+    <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="25" cy="36" r="15" fill="none" stroke="#c89a4a" stroke-width="4"/>
+      <circle cx="39" cy="36" r="15" fill="none" stroke="#b8893a" stroke-width="4"/>
+      <path d="M32 6 l4 6 h-8z" fill="#7a0f1c"/>
+    </svg>
+    <h1>به جشن عروسی ما خوش آمدید</h1>
+    <p>لطفاً کدی را که برایتان فرستاده شده وارد کنید تا کارت دعوت نمایش داده شود.</p>
+    <form id="codeForm" autocomplete="off">
+      <label for="code">کد دعوت</label>
+      <input id="code" name="code" inputmode="numeric" maxlength="8" placeholder="••••" required>
+      <button type="submit">نمایش کارت دعوت</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Invitation card (single + family) -->
+  <section id="single" hidden class="fade">
+    <div class="wrap">
+      <div class="card">
+        <img id="cardImg" src="card.jpg" alt="کارت دعوت عروسی مجتبی حسینی و مروی، تالار آرس، ۱۸ دی ساعت ۱۹:۰۰" width="1024" height="1536">
+        <span class="fill fam" id="famLine" hidden>حضور شما و خانواده‌ی محترم،<br>افتخار ماست.</span>
+        <span class="fill date">۱۸ دی ماه</span>
+        <span class="fill time">۱۹:۰۰</span>
+      </div>
+      <div class="actions">
+        <button class="map-btn" id="mapBtn" type="button" aria-expanded="false" aria-controls="map">📍 نمایش موقعیت تالار روی نقشه</button>
+        <div class="map" id="map" hidden>
+          <h2>تالار آرس</h2>
+          <p>نشانی: خراسان رضوی، مشهد، بلوار شاهنامه، شاهنامه ۱۹</p>
+          <p>برای مسیریابی یکی از نقشه‌های زیر را باز کنید:</p>
+          <div class="links">
+            <a class="btn" id="lnkGoogle" target="_blank" rel="noopener">گوگل مپ</a>
+            <a class="btn" id="lnkNeshan" target="_blank" rel="noopener">نشان</a>
+            <a class="btn" id="lnkBalad" target="_blank" rel="noopener">بلد</a>
+          </div>
+        </div>
+      </div>
+      <button class="back" type="button" data-back>ورود با کد دیگر</button>
+    </div>
+  </section>
+
+
+</div>
+
+<script>
+// ===== تنظیمات =====
+const CODES = { single: "1818", family: "4040" };   // کد تکی / کد خانوادگی
+const VENUE = {
+  name: "تالار آرس",
+  // مشهد، شاهنامه ۱۹ — 36.442676, 59.470284
+  google: "https://www.google.com/maps/search/?api=1&query=36.442676,59.470284",
+  neshan: "https://neshan.org/maps/@36.442676,59.470284,17.0z,0.0p",
+  balad:  "https://balad.ir/location?latitude=36.442676&longitude=59.470284&zoom=17",
+};
+// ===================
+
+const toEn = s => s.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const $ = id => document.getElementById(id);
+
+$("lnkGoogle").href = VENUE.google;
+$("lnkNeshan").href = VENUE.neshan;
+$("lnkBalad").href  = VENUE.balad;
+
+function show(view){
+  const fam = view === "family";
+  $("gate").hidden   = view !== "gate";
+  $("single").hidden = view === "gate";
+  $("cardImg").src   = fam ? "card_family.jpg" : "card.jpg";
+  $("famLine").hidden = !fam;
+  window.scrollTo(0,0);
+}
+
+$("codeForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = toEn($("code").value);
+  if (v === CODES.single) { show("single"); return; }
+  if (v === CODES.family) { show("family"); return; }
+  $("err").textContent = "کد وارد شده درست نیست. لطفاً دوباره بررسی کنید.";
+  const f = $("codeForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+});
+$("code").addEventListener("input", () => $("err").textContent = "");
+
+$("mapBtn").addEventListener("click", () => {
+  const m = $("map"); m.hidden = !m.hidden;
+  $("mapBtn").setAttribute("aria-expanded", String(!m.hidden));
+  if (!m.hidden) m.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
+  $("code").value = ""; $("map").hidden = true; show("gate");
+}));
+</script>
+
+</body>
+</html>
